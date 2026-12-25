@@ -243,8 +243,10 @@ class setup_for_testing:
         dpi: float = 96.0,
         main_face_path: str = '',
         main_face_descriptor: FontObject | None = None,
+        main_face_is_italic: bool = False,
     ):
         self.family, self.size, self.dpi = family, size, dpi
+        self.main_face_is_italic = main_face_is_italic
         self.main_face_path = main_face_path
         self.main_face_descriptor = main_face_descriptor
 
@@ -262,9 +264,9 @@ class setup_for_testing:
         self.orig_desc_overrides = descriptor_overrides
         descriptor_overrides = {}
         if self.main_face_descriptor is not None:
-            descriptor_overrides[0] = self.main_face_descriptor, False, False
+            descriptor_overrides[0] = self.main_face_descriptor, False, self.main_face_is_italic
         elif self.main_face_path:
-            descriptor_overrides[0] = self.main_face_path, False, False
+            descriptor_overrides[0] = self.main_face_path, False, self.main_face_is_italic
         try:
             set_font_family(opts)
             cell_width, cell_height, self.baseline = create_test_font_group(self.size, self.dpi, self.dpi)
